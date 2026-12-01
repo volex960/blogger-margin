@@ -1,0 +1,18 @@
+name: template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the template is well-formed XML
+        run: xmllint --noout theme.xml
+      - name: Check the extracted CSS is current
+        run: |
+          node scripts/extract-css.mjs
+          git diff --exit-code docs/margin.css
