@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check the template is well-formed XML
-        run: xmllint --noout theme.xml
+        run: python3 -c "import xml.etree.ElementTree as ET; ET.parse('theme.xml'); print('theme.xml is well-formed')" 
       - name: Check the extracted CSS is current
         run: |
           node scripts/extract-css.mjs
